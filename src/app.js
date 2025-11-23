@@ -9,6 +9,8 @@ const expenseRoutes = require("./routes/addExpenseRoutes");
 const roomExpenseRoutes = require("./routes/roomExpenseRoutes");
 const repaymentRoutes = require("./routes/repaymentRoutes");
 const emiRoutes = require("./routes/emiRoutes");
+const savingsRoutes = require("./routes/savingsRoutes");
+const lendingRoutes = require("./routes/lendingRoutes");
 
 const app = express();
 
@@ -26,6 +28,8 @@ app.use("/api/expenses", expenseRoutes);
 app.use("/api/roomExpenses", roomExpenseRoutes);
 app.use("/api/repayments", repaymentRoutes);
 app.use("/api/emis", emiRoutes);
+app.use("/api/savings", savingsRoutes);
+app.use("/api/lending", lendingRoutes);
 
 const PORT = process.env.PORT || 3004;
 app.listen(PORT, () => {
