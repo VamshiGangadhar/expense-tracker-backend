@@ -13,7 +13,6 @@ const getAuthUrl = (req, res) => {
 
   const scopes = ["https://www.googleapis.com/auth/gmail.readonly"];
 
-  // Re-initialize to ensure it uses the latest env values if they were loaded late
   const client = new google.auth.OAuth2(
     process.env.GOOGLE_CLIENT_ID,
     process.env.GOOGLE_CLIENT_SECRET,
@@ -47,8 +46,6 @@ const handleCallback = async (req, res) => {
       });
       res.send("Authentication successful! You can close this window.");
     } else {
-      // If we didn't get a refresh token, it might be because the user already authorized
-      // and we didn't force consent. But since we use prompt: 'consent', we should get it.
       res.send("Authentication successful, but no refresh token received. If listing fails, try again.");
     }
   } catch (error) {
@@ -65,13 +62,18 @@ const listEmails = async (req, res) => {
   }
 
   try {
-    oauth2Client.setCredentials({
+    const client = new google.auth.OAuth2(
+      process.env.GOOGLE_CLIENT_ID,
+      process.env.GOOGLE_CLIENT_SECRET,
+      process.env.GOOGLE_REDIRECT_URI
+    );
+
+    client.setCredentials({
       refresh_token: req.user.googleRefreshToken,
     });
 
-    const gmail = google.gmail({ version: "v1", auth: oauth2Client });
+    const gmail = google.gmail({ version: "v1", auth: client });
     
-    // Construct query: after:YYYY/MM/DD before:YYYY/MM/DD
     let query = "(from:uber OR from:rapido OR from:axis) ";
     if (startDate) query += `after:${startDate} `;
     if (endDate) query += `before:${endDate} `;
@@ -83,7 +85,6 @@ const listEmails = async (req, res) => {
 
     const messages = response.data.messages || [];
     
-    // Fetch details for each message (limited to first 20 for performance)
     const detailedMessages = await Promise.all(
       messages.slice(0, 20).map(async (msg) => {
         const detail = await gmail.users.messages.get({
@@ -107,12 +108,65 @@ const listEmails = async (req, res) => {
       })
     );
 
+    // --- Regex-Based Extraction (Fast & Reliable) ---
+    const extractedExpenses = detailedMessages.map(m => {
+      const subject = m.subject.toLowerCase();
+      const snippet = m.snippet.toLowerCase();
+      const from = m.from.toLowerCase();
+      const content = (m.subject + " " + m.snippet).toLowerCase();
+
+      let merchant = "Unknown";
+      let category = "General";
+
+      if (from.includes("uber") || subject.includes("uber")) {
+        merchant = "Uber";
+        category = "Transport";
+      } else if (from.includes("rapido") || subject.includes("rapido")) {
+        merchant = "Rapido";
+        category = "Transport";
+      } else if (from.includes("axis") || subject.includes("axis")) {
+        merchant = "Axis Bank";
+        category = "Banking";
+      }
+
+      // Regex to find amounts: looks for currency symbols (INR, Rs, ₹) followed by numbers
+      // Handles formats like: Rs. 150, INR 150.00, ₹150, etc.
+      const amountRegex = /(?:INR|Rs\.?|₹)\s*([\d,]+(?:\.\d{2})?)/i;
+      const amountMatch = content.match(amountRegex);
+      
+      let amount = 0;
+      if (amountMatch) {
+        // Remove commas and convert to float
+        amount = parseFloat(amountMatch[1].replace(/,/g, ""));
+      }
+
+      // Only return if we found a valid merchant and an amount
+      if (merchant !== "Unknown" && amount > 0) {
+        return {
+          merchant,
+          amount,
+          date: new Date(m.date).toISOString().split('T')[0],
+          category,
+          subject: m.subject
+        };
+      }
+      return null;
+    }).filter(exp => exp !== null);
+
     res.json({
       total: detailedMessages.length,
       emails: detailedMessages,
+      extractedExpenses: extractedExpenses
     });
   } catch (error) {
     console.error("Error listing emails:", error);
+    const errorMessage = error.message || "";
+    if (errorMessage.includes("invalid_request") || errorMessage.includes("invalid_grant")) {
+      return res.status(401).json({ 
+        error: "Google session expired. Please re-authenticate.",
+        reauthUrl: "/api/google/auth" 
+      });
+    }
     res.status(500).json({ error: "Failed to fetch emails from Gmail" });
   }
 };
