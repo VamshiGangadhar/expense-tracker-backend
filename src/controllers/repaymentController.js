@@ -42,9 +42,19 @@ module.exports.markAsRepaid = async function (req, res) {
     }
 
     // Update expense repayment status
-    expense.isRepaid = true;
-    expense.repaidAmount = repaidAmount || expense.amount;
-    await expense.save();
+    const updatedExpense = await Expense.findOneAndUpdate(
+      {
+        _id: expense._id,
+        userId: req.userId,
+        amount: expense.amount,
+        paymentMethod: expense.paymentMethod,
+      },
+      { $set: { isRepaid: true, repaidAmount: repaidAmount || expense.amount } },
+      { new: true }
+    );
+    if (!updatedExpense) {
+      return res.status(409).json({ error: "The expense changed. Refresh and try again." });
+    }
 
     // Create repayment record
     const repaymentRecordDate = repaymentDate
@@ -57,7 +67,7 @@ module.exports.markAsRepaid = async function (req, res) {
       originalAmount: expense.amount,
       repaidAmount: repaidAmount || expense.amount,
       repaymentDate: repaymentRecordDate,
-      description: expense.description,
+      description: updatedExpense.description,
       month: repaymentRecordDate.getMonth(),
       year: repaymentRecordDate.getFullYear(),
       isFullyRepaid: (repaidAmount || expense.amount) >= expense.amount,
@@ -67,7 +77,7 @@ module.exports.markAsRepaid = async function (req, res) {
 
     res.status(200).json({
       message: "Expense marked as repaid",
-      expense,
+      expense: updatedExpense,
       repayment: repaymentRecord,
     });
   } catch (error) {
