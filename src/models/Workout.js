@@ -29,6 +29,7 @@ const weeklyPlanSchema = new mongoose.Schema({
   id: { type: String, required: true },
   revision: { type: Number, required: true },
   completed: { type: Boolean, required: true },
+  cardioMinutes: { type: Number, min: 0.01, max: 1440 },
   slots: [plannedSlotSchema],
 }, { _id: false });
 

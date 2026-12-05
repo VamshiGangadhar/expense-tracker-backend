@@ -19,6 +19,7 @@ function sessionResponse(document) {
     date: document.date,
     bodyWeightKg: document.bodyWeightKg ?? null,
     ...document.weeklyPlan,
+    cardioMinutes: document.weeklyPlan.cardioMinutes ?? null,
   };
 }
 
@@ -85,10 +86,13 @@ exports.getWeek = async (req, res) => {
 
 exports.saveDay = async (req, res) => {
   const day = parseDate(req.params.date);
-  const { revision, completed, bodyWeightKg = null, slots: input } = req.body ?? {};
+  const body = req.body ?? {};
+  const { revision, completed, bodyWeightKg = null, cardioMinutes = null, slots: input } = body;
+  const hasCardio = Object.hasOwn(body, "cardioMinutes");
   if (!day || !Number.isInteger(revision) || revision < 0 || typeof completed !== "boolean" ||
-      (bodyWeightKg !== null && !numberInRange(bodyWeightKg, 10, 600))) {
-    return res.status(400).json({ error: "Check your workout date, progress, or weigh-in." });
+      (bodyWeightKg !== null && !numberInRange(bodyWeightKg, 10, 600)) ||
+      (cardioMinutes !== null && !numberInRange(cardioMinutes, 0.01, 1440))) {
+    return res.status(400).json({ error: "Check your workout date, progress, weigh-in, or cardio minutes." });
   }
 
   const template = plan.days[(day.getUTCDay() + 6) % 7];
@@ -102,6 +106,16 @@ exports.saveDay = async (req, res) => {
   const filter = { userId: req.userId, date: req.params.date, "weeklyPlan.id": plan.id };
   try {
     await Workout.init();
+    let savedCardioMinutes = cardioMinutes;
+    if (!hasCardio && revision > 0) {
+      const previous = await Workout.findOne({ ...filter, "weeklyPlan.revision": revision })
+        .select("weeklyPlan.cardioMinutes").lean();
+      savedCardioMinutes = previous?.weeklyPlan?.cardioMinutes ?? null;
+    }
+    if (savedCardioMinutes !== null) {
+      exercises.push({ name: "Optional cardio", type: "timed", minutes: savedCardioMinutes, distanceKm: null });
+    }
+
     let document;
     try {
       document = await Workout.findOneAndUpdate(
@@ -110,7 +124,7 @@ exports.saveDay = async (req, res) => {
           name: template.title,
           bodyWeightKg,
           exercises,
-          weeklyPlan: { id: plan.id, revision: revision + 1, completed, slots },
+          weeklyPlan: { id: plan.id, revision: revision + 1, completed, cardioMinutes: savedCardioMinutes, slots },
         } },
         { new: true, upsert: revision === 0, runValidators: true },
       ).select(planFields).lean();
