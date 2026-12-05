@@ -2,7 +2,7 @@ const Workout = require("../models/Workout");
 
 const idPattern = /^[a-f0-9]{24}$/;
 const pageSize = 30;
-const fields = "date name durationMinutes notes exercises";
+const fields = "date name durationMinutes bodyWeightKg notes exercises";
 
 function isCalendarDate(value) {
   if (typeof value !== "string" || !/^[1-9]\d{3}-\d{2}-\d{2}$/.test(value)) return false;
@@ -60,11 +60,16 @@ exports.listWorkouts = async (req, res) => {
 
 exports.saveWorkout = async (req, res) => {
   const { id } = req.params;
-  const { date, name, durationMinutes = null, notes = "", exercises } = req.body ?? {};
+  const body = req.body ?? {};
+  const { date, name, durationMinutes = null, notes = "", exercises, bodyWeightKg } = body;
+  const hasBodyWeight = Object.hasOwn(body, "bodyWeightKg");
   if (!idPattern.test(id) || !isCalendarDate(date) || typeof name !== "string" ||
       !name.trim() || name.length > 80 || typeof notes !== "string" || notes.length > 600 ||
       (durationMinutes !== null && !isWithin(durationMinutes, 1, 1440))) {
     return res.status(400).json({ error: "Check the workout date, name, duration and notes." });
+  }
+  if (hasBodyWeight && bodyWeightKg !== null && !isWithin(bodyWeightKg, 10, 600)) {
+    return res.status(400).json({ error: "Enter a valid body weight in kilograms." });
   }
   if (!Array.isArray(exercises) || !exercises.length || exercises.length > 30) {
     return res.status(400).json({ error: "Add between 1 and 30 exercises." });
@@ -75,9 +80,11 @@ exports.saveWorkout = async (req, res) => {
   }
 
   try {
+    const updates = { date, name: name.trim(), durationMinutes, notes: notes.trim(), exercises: entries };
+    if (hasBodyWeight) updates.bodyWeightKg = bodyWeightKg;
     const workout = await Workout.findOneAndUpdate(
       { _id: id, userId: req.userId },
-      { $set: { date, name: name.trim(), durationMinutes, notes: notes.trim(), exercises: entries } },
+      { $set: updates },
       { new: true, upsert: true, runValidators: true },
     ).select(fields).lean();
     return res.json(workout);

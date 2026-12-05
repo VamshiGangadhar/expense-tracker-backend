@@ -25,6 +25,8 @@ const userSchema = new mongoose.Schema(
     },
     studyMode: { type: Boolean, default: false },
     workoutTrackerEnabled: { type: Boolean, default: false },
+    heightCm: { type: Number, min: 30, max: 300, default: null },
+    bodyWeightKg: { type: Number, min: 10, max: 600, default: null },
     googleRefreshToken: {
       type: String,
       default: null,

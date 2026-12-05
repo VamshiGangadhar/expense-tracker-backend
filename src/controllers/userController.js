@@ -2,10 +2,17 @@ const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
-const settingKeys = ["studyMode", "workoutTrackerEnabled"];
+const booleanSettings = ["studyMode", "workoutTrackerEnabled"];
+const measurementRanges = { heightCm: [30, 300], bodyWeightKg: [10, 600] };
+const settingKeys = [...booleanSettings, ...Object.keys(measurementRanges)];
 
 function trackerSettings(user) {
-  return Object.fromEntries(settingKeys.map((key) => [key, user[key] === true]));
+  return {
+    studyMode: user.studyMode === true,
+    workoutTrackerEnabled: user.workoutTrackerEnabled === true,
+    heightCm: user.heightCm ?? null,
+    bodyWeightKg: user.bodyWeightKg ?? null,
+  };
 }
 
 exports.getSettings = (req, res) => {
@@ -15,13 +22,19 @@ exports.getSettings = (req, res) => {
 exports.updateSettings = async (req, res) => {
   const body = req.body ?? {};
   const keys = settingKeys.filter((key) => Object.hasOwn(body, key));
-  if (!keys.length || keys.some((key) => typeof body[key] !== "boolean")) {
+  if (!keys.length || booleanSettings.some((key) => Object.hasOwn(body, key) && typeof body[key] !== "boolean")) {
     return res.status(400).json({ error: "Choose whether each setting is on or off." });
+  }
+  for (const [key, [min, max]] of Object.entries(measurementRanges)) {
+    if (!Object.hasOwn(body, key) || body[key] === null) continue;
+    if (!Number.isFinite(body[key]) || body[key] < min || body[key] > max) {
+      return res.status(400).json({ error: "Enter height in centimetres and weight in kilograms." });
+    }
   }
 
   try {
     const updates = Object.fromEntries(keys.map((key) => [key, body[key]]));
-    const user = await User.findByIdAndUpdate(req.userId, { $set: updates }, { new: true })
+    const user = await User.findByIdAndUpdate(req.userId, { $set: updates }, { new: true, runValidators: true })
       .select(settingKeys.join(" ")).lean();
     if (!user) return res.status(401).json({ error: "Invalid token." });
     return res.json(trackerSettings(user));

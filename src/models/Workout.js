@@ -18,6 +18,7 @@ const workoutSchema = new mongoose.Schema({
   date: { type: String, required: true },
   name: { type: String, required: true },
   durationMinutes: Number,
+  bodyWeightKg: { type: Number, min: 10, max: 600 },
   notes: { type: String, default: "" },
   exercises: { type: [exerciseSchema], required: true },
 }, { timestamps: true });
