@@ -24,6 +24,7 @@ const userSchema = new mongoose.Schema(
       minlength: 6,
     },
     studyMode: { type: Boolean, default: false },
+    workoutTrackerEnabled: { type: Boolean, default: false },
     googleRefreshToken: {
       type: String,
       default: null,

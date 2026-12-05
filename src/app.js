@@ -14,6 +14,7 @@ const lendingRoutes = require("./routes/lendingRoutes");
 const googleRoutes = require("./routes/googleRoutes");
 const habitRoutes = require("./routes/habitRoutes");
 const dietRoutes = require("./routes/dietRoutes");
+const workoutRoutes = require("./routes/workoutRoutes");
 
 const app = express();
 
@@ -36,6 +37,7 @@ app.use("/api/savings", savingsRoutes);
 app.use("/api/lending", lendingRoutes);
 app.use("/api/google", googleRoutes);
 app.use("/api/habits", habitRoutes);
+app.use("/api/workouts", workoutRoutes);
 
 const PORT = process.env.PORT || 3004;
 app.listen(PORT, () => {

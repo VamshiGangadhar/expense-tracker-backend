@@ -2,22 +2,32 @@ const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
+const settingKeys = ["studyMode", "workoutTrackerEnabled"];
+
+function trackerSettings(user) {
+  return Object.fromEntries(settingKeys.map((key) => [key, user[key] === true]));
+}
+
 exports.getSettings = (req, res) => {
-  res.json({ studyMode: req.user.studyMode === true });
+  res.json(trackerSettings(req.user));
 };
 
 exports.updateSettings = async (req, res) => {
-  const { studyMode } = req.body ?? {};
-  if (typeof studyMode !== "boolean") {
-    return res.status(400).json({ error: "Choose whether Study mode is on or off." });
+  const body = req.body ?? {};
+  const keys = settingKeys.filter((key) => Object.hasOwn(body, key));
+  if (!keys.length || keys.some((key) => typeof body[key] !== "boolean")) {
+    return res.status(400).json({ error: "Choose whether each setting is on or off." });
   }
 
   try {
-    await User.updateOne({ _id: req.userId }, { $set: { studyMode } });
-    res.json({ studyMode });
+    const updates = Object.fromEntries(keys.map((key) => [key, body[key]]));
+    const user = await User.findByIdAndUpdate(req.userId, { $set: updates }, { new: true })
+      .select(settingKeys.join(" ")).lean();
+    if (!user) return res.status(401).json({ error: "Invalid token." });
+    return res.json(trackerSettings(user));
   } catch (error) {
-    console.error("Error saving Study mode:", error);
-    res.status(500).json({ error: "Could not save Study mode." });
+    console.error("Error saving tracker settings:", error);
+    return res.status(500).json({ error: "Could not save tracker settings." });
   }
 };
 
