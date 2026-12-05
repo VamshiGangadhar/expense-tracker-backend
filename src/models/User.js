@@ -23,6 +23,7 @@ const userSchema = new mongoose.Schema(
       required: true,
       minlength: 6,
     },
+    studyMode: { type: Boolean, default: false },
     googleRefreshToken: {
       type: String,
       default: null,

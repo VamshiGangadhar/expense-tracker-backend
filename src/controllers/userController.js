@@ -2,6 +2,25 @@ const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
+exports.getSettings = (req, res) => {
+  res.json({ studyMode: req.user.studyMode === true });
+};
+
+exports.updateSettings = async (req, res) => {
+  const { studyMode } = req.body ?? {};
+  if (typeof studyMode !== "boolean") {
+    return res.status(400).json({ error: "Choose whether Study mode is on or off." });
+  }
+
+  try {
+    await User.updateOne({ _id: req.userId }, { $set: { studyMode } });
+    res.json({ studyMode });
+  } catch (error) {
+    console.error("Error saving Study mode:", error);
+    res.status(500).json({ error: "Could not save Study mode." });
+  }
+};
+
 exports.register = async (req, res) => {
   try {
     const { username, email, password } = req.body;

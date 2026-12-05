@@ -1,7 +1,10 @@
 const mongoose = require("mongoose");
 
 const gymSessions = ["no", "morning", "evening", "both"];
-const booleanHabits = ["breakfast", "sweets", "junkFood", "overspent", "reading", "skillDevelopment"];
+const booleanHabits = [
+  "breakfast", "sweets", "junkFood", "overspent", "reading", "skillDevelopment",
+  "studyPortionCompleted", "mcqsDone",
+];
 
 const dailyHabitSchema = new mongoose.Schema(
   {
@@ -13,6 +16,7 @@ const dailyHabitSchema = new mongoose.Schema(
     date: { type: String, required: true },
     gym: { type: String, enum: gymSessions, default: null },
     ...Object.fromEntries(booleanHabits.map((habit) => [habit, { type: Boolean, default: null }])),
+    studyProgress: { type: Number, min: 0, max: 100, default: null },
     note: { type: String, default: "", maxlength: 300 },
   },
   { timestamps: true }
