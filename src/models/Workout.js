@@ -11,6 +11,25 @@ const exerciseSchema = new mongoose.Schema({
   sets: { type: [setSchema], default: undefined },
   minutes: Number,
   distanceKm: Number,
+  timedSetsSeconds: { type: [Number], default: undefined },
+}, { _id: false });
+
+const plannedSetSchema = new mongoose.Schema({
+  count: Number,
+  weightKg: Number,
+  checked: { type: Boolean, required: true },
+}, { _id: false });
+
+const plannedSlotSchema = new mongoose.Schema({
+  exercise: { type: String, required: true },
+  sets: [plannedSetSchema],
+}, { _id: false });
+
+const weeklyPlanSchema = new mongoose.Schema({
+  id: { type: String, required: true },
+  revision: { type: Number, required: true },
+  completed: { type: Boolean, required: true },
+  slots: [plannedSlotSchema],
 }, { _id: false });
 
 const workoutSchema = new mongoose.Schema({
@@ -21,8 +40,14 @@ const workoutSchema = new mongoose.Schema({
   bodyWeightKg: { type: Number, min: 10, max: 600 },
   notes: { type: String, default: "" },
   exercises: { type: [exerciseSchema], required: true },
+  weeklyPlan: weeklyPlanSchema,
 }, { timestamps: true });
 
 workoutSchema.index({ userId: 1, date: -1, _id: -1 });
+
+workoutSchema.index({ userId: 1, date: 1, "weeklyPlan.id": 1 }, {
+  unique: true,
+  partialFilterExpression: { "weeklyPlan.id": { $type: "string" } },
+});
 
 module.exports = mongoose.model("Workout", workoutSchema);

@@ -2,7 +2,7 @@ const Workout = require("../models/Workout");
 
 const idPattern = /^[a-f0-9]{24}$/;
 const pageSize = 30;
-const fields = "date name durationMinutes bodyWeightKg notes exercises";
+const fields = "date name durationMinutes bodyWeightKg notes exercises weeklyPlan.id";
 
 function isCalendarDate(value) {
   if (typeof value !== "string" || !/^[1-9]\d{3}-\d{2}-\d{2}$/.test(value)) return false;
@@ -38,6 +38,9 @@ function validateExercise(exercise) {
 exports.listWorkouts = async (req, res) => {
   const { before } = req.query;
   const filter = { userId: req.userId };
+  const historyVisibility = req.query.includePlan === "1"
+    ? { $or: [{ weeklyPlan: { $exists: false } }, { "weeklyPlan.completed": true }] }
+    : { weeklyPlan: { $exists: false } };
   if (before !== undefined) {
     const [date, id, extra] = typeof before === "string" ? before.split(",") : [];
     if (!isCalendarDate(date) || typeof id !== "string" || !idPattern.test(id) || extra !== undefined) {
@@ -47,7 +50,7 @@ exports.listWorkouts = async (req, res) => {
   }
 
   try {
-    const results = await Workout.find(filter).select(fields)
+    const results = await Workout.find({ $and: [filter, historyVisibility] }).select(fields)
       .sort({ date: -1, _id: -1 }).limit(pageSize + 1).lean();
     const workouts = results.slice(0, pageSize);
     const last = workouts.at(-1);
@@ -83,7 +86,7 @@ exports.saveWorkout = async (req, res) => {
     const updates = { date, name: name.trim(), durationMinutes, notes: notes.trim(), exercises: entries };
     if (hasBodyWeight) updates.bodyWeightKg = bodyWeightKg;
     const workout = await Workout.findOneAndUpdate(
-      { _id: id, userId: req.userId },
+      { _id: id, userId: req.userId, weeklyPlan: { $exists: false } },
       { $set: updates },
       { new: true, upsert: true, runValidators: true },
     ).select(fields).lean();

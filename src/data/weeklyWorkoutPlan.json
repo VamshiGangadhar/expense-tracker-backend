@@ -1,0 +1,966 @@
+{
+  "id": "six-day-split-v1",
+  "days": [
+    {
+      "label": "Monday",
+      "title": "Back + Triceps + Abs",
+      "minutes": 45,
+      "slots": [
+        {
+          "exercise": "lat-pulldown",
+          "sets": 3,
+          "min": 8,
+          "max": 12,
+          "unit": "reps",
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "exercise": "barbell-row",
+          "sets": 3,
+          "min": 8,
+          "max": 10,
+          "unit": "reps",
+          "rest": 120,
+          "perSide": false
+        },
+        {
+          "exercise": "cable-row",
+          "sets": 2,
+          "min": 10,
+          "max": 12,
+          "unit": "reps",
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "exercise": "rope-pushdown",
+          "sets": 3,
+          "min": 10,
+          "max": 12,
+          "unit": "reps",
+          "rest": 60,
+          "perSide": false
+        },
+        {
+          "exercise": "cable-extension",
+          "sets": 2,
+          "min": 12,
+          "max": 12,
+          "unit": "reps",
+          "rest": 60,
+          "perSide": false
+        },
+        {
+          "exercise": "cable-crunch",
+          "sets": 2,
+          "min": 15,
+          "max": 15,
+          "unit": "reps",
+          "rest": 45,
+          "perSide": false
+        }
+      ]
+    },
+    {
+      "label": "Tuesday",
+      "title": "Chest + Biceps",
+      "minutes": 45,
+      "slots": [
+        {
+          "exercise": "bench-press",
+          "sets": 3,
+          "min": 6,
+          "max": 10,
+          "unit": "reps",
+          "rest": 120,
+          "perSide": false
+        },
+        {
+          "exercise": "incline-dumbbell",
+          "sets": 3,
+          "min": 8,
+          "max": 12,
+          "unit": "reps",
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "exercise": "cable-fly",
+          "sets": 2,
+          "min": 12,
+          "max": 15,
+          "unit": "reps",
+          "rest": 60,
+          "perSide": false
+        },
+        {
+          "exercise": "ez-curl",
+          "sets": 3,
+          "min": 8,
+          "max": 12,
+          "unit": "reps",
+          "rest": 60,
+          "perSide": false
+        },
+        {
+          "exercise": "incline-curl",
+          "sets": 2,
+          "min": 10,
+          "max": 12,
+          "unit": "reps",
+          "rest": 60,
+          "perSide": false
+        }
+      ]
+    },
+    {
+      "label": "Wednesday",
+      "title": "Legs + Shoulders + Abs",
+      "minutes": 45,
+      "slots": [
+        {
+          "exercise": "squat",
+          "sets": 3,
+          "min": 6,
+          "max": 10,
+          "unit": "reps",
+          "rest": 120,
+          "perSide": false
+        },
+        {
+          "exercise": "rdl",
+          "sets": 3,
+          "min": 8,
+          "max": 12,
+          "unit": "reps",
+          "rest": 120,
+          "perSide": false
+        },
+        {
+          "exercise": "leg-extension",
+          "sets": 2,
+          "min": 12,
+          "max": 12,
+          "unit": "reps",
+          "rest": 60,
+          "perSide": false
+        },
+        {
+          "exercise": "leg-curl",
+          "sets": 2,
+          "min": 12,
+          "max": 12,
+          "unit": "reps",
+          "rest": 60,
+          "perSide": false
+        },
+        {
+          "exercise": "dumbbell-shoulder",
+          "sets": 2,
+          "min": 8,
+          "max": 12,
+          "unit": "reps",
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "exercise": "dumbbell-lateral",
+          "sets": 2,
+          "min": 12,
+          "max": 15,
+          "unit": "reps",
+          "rest": 60,
+          "perSide": false
+        },
+        {
+          "exercise": "hanging-knee-raise",
+          "sets": 2,
+          "min": 15,
+          "max": 15,
+          "unit": "reps",
+          "rest": 45,
+          "perSide": false
+        }
+      ]
+    },
+    {
+      "label": "Thursday",
+      "title": "Back + Triceps + Abs",
+      "minutes": 45,
+      "slots": [
+        {
+          "exercise": "close-grip-pulldown",
+          "sets": 3,
+          "min": 10,
+          "max": 12,
+          "unit": "reps",
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "exercise": "supported-row",
+          "sets": 3,
+          "min": 8,
+          "max": 12,
+          "unit": "reps",
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "exercise": "straight-arm-pulldown",
+          "sets": 2,
+          "min": 12,
+          "max": 15,
+          "unit": "reps",
+          "rest": 60,
+          "perSide": false
+        },
+        {
+          "exercise": "close-grip-press",
+          "sets": 2,
+          "min": 8,
+          "max": 10,
+          "unit": "reps",
+          "rest": 120,
+          "perSide": false
+        },
+        {
+          "exercise": "rope-overhead-extension",
+          "sets": 2,
+          "min": 12,
+          "max": 12,
+          "unit": "reps",
+          "rest": 60,
+          "perSide": false
+        },
+        {
+          "exercise": "reverse-crunch",
+          "sets": 2,
+          "min": 15,
+          "max": 15,
+          "unit": "reps",
+          "rest": 45,
+          "perSide": false
+        }
+      ]
+    },
+    {
+      "label": "Friday",
+      "title": "Chest + Biceps",
+      "minutes": 45,
+      "slots": [
+        {
+          "exercise": "incline-barbell",
+          "sets": 3,
+          "min": 8,
+          "max": 10,
+          "unit": "reps",
+          "rest": 120,
+          "perSide": false
+        },
+        {
+          "exercise": "dumbbell-press",
+          "sets": 3,
+          "min": 8,
+          "max": 12,
+          "unit": "reps",
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "exercise": "pec-deck",
+          "sets": 2,
+          "min": 12,
+          "max": 15,
+          "unit": "reps",
+          "rest": 60,
+          "perSide": false
+        },
+        {
+          "exercise": "preacher-curl",
+          "sets": 3,
+          "min": 10,
+          "max": 12,
+          "unit": "reps",
+          "rest": 60,
+          "perSide": false
+        },
+        {
+          "exercise": "hammer-curl",
+          "sets": 2,
+          "min": 10,
+          "max": 12,
+          "unit": "reps",
+          "rest": 60,
+          "perSide": false
+        }
+      ]
+    },
+    {
+      "label": "Saturday",
+      "title": "Legs + Shoulders + Abs",
+      "minutes": 45,
+      "slots": [
+        {
+          "exercise": "leg-press",
+          "sets": 3,
+          "min": 10,
+          "max": 12,
+          "unit": "reps",
+          "rest": 120,
+          "perSide": false
+        },
+        {
+          "exercise": "split-squat",
+          "sets": 2,
+          "min": 10,
+          "max": 10,
+          "unit": "reps",
+          "rest": 90,
+          "perSide": true
+        },
+        {
+          "exercise": "leg-curl",
+          "sets": 3,
+          "min": 10,
+          "max": 12,
+          "unit": "reps",
+          "rest": 60,
+          "perSide": false
+        },
+        {
+          "exercise": "calf-raise",
+          "sets": 2,
+          "min": 12,
+          "max": 15,
+          "unit": "reps",
+          "rest": 60,
+          "perSide": false
+        },
+        {
+          "exercise": "machine-shoulder",
+          "sets": 2,
+          "min": 10,
+          "max": 12,
+          "unit": "reps",
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "exercise": "cable-lateral",
+          "sets": 3,
+          "min": 12,
+          "max": 15,
+          "unit": "reps",
+          "rest": 60,
+          "perSide": false
+        },
+        {
+          "exercise": "face-pull",
+          "sets": 2,
+          "min": 12,
+          "max": 15,
+          "unit": "reps",
+          "rest": 60,
+          "perSide": false
+        },
+        {
+          "exercise": "plank",
+          "sets": 2,
+          "min": 45,
+          "max": 45,
+          "unit": "seconds",
+          "rest": 45
+        }
+      ]
+    },
+    {
+      "label": "Sunday",
+      "title": "Cardio + Recovery",
+      "minutes": 40,
+      "slots": [
+        {
+          "exercise": "walking",
+          "sets": 1,
+          "min": 25,
+          "max": 30,
+          "unit": "minutes",
+          "rest": 0
+        },
+        {
+          "exercise": "mobility",
+          "sets": 1,
+          "min": 10,
+          "max": 10,
+          "unit": "minutes",
+          "rest": 0
+        }
+      ]
+    }
+  ],
+  "catalog": {
+    "lat-pulldown": {
+      "name": "Lat Pulldown",
+      "muscle": "Lats",
+      "equipment": "Lat pulldown machine",
+      "cue": "Anchor your thighs and draw your elbows down as the bar approaches your upper chest. Return slowly.",
+      "alternatives": [
+        "close-grip-pulldown"
+      ],
+      "image": "/workout-images/lat-pulldown-peak.webp",
+      "preview": [
+        "/workout-images/lat-pulldown-start.webp",
+        "/workout-images/lat-pulldown-peak.webp"
+      ]
+    },
+    "barbell-row": {
+      "name": "Barbell Bent-over Row",
+      "muscle": "Mid-back",
+      "equipment": "Barbell",
+      "cue": "Hinge at your hips with a steady torso. Row the bar toward your lower ribs and lower it with control.",
+      "alternatives": [
+        "supported-row"
+      ],
+      "image": "/workout-images/barbell-row-peak.webp",
+      "preview": [
+        "/workout-images/barbell-row-start.webp",
+        "/workout-images/barbell-row-peak.webp"
+      ]
+    },
+    "cable-row": {
+      "name": "Seated Cable Row",
+      "muscle": "Mid-back",
+      "equipment": "Seated cable and row handle",
+      "cue": "Sit tall and pull the handle toward your ribs. Extend your arms without rocking your torso.",
+      "alternatives": [
+        "supported-row",
+        "barbell-row"
+      ],
+      "image": "/workout-images/seated-cable-row-peak.webp",
+      "preview": [
+        "/workout-images/seated-cable-row-start.webp",
+        "/workout-images/seated-cable-row-peak.webp"
+      ]
+    },
+    "rope-pushdown": {
+      "name": "Rope Triceps Pushdown",
+      "muscle": "Triceps",
+      "equipment": "Cable and rope",
+      "cue": "Pin your elbows at your sides and extend your arms down. Let the rope rise slowly between reps.",
+      "alternatives": [
+        "rope-overhead-extension",
+        "cable-extension"
+      ],
+      "image": "/workout-images/tricep-pushdown-peak.webp",
+      "preview": [
+        "/workout-images/tricep-pushdown-start.webp",
+        "/workout-images/tricep-pushdown-peak.webp"
+      ]
+    },
+    "cable-extension": {
+      "name": "Overhead Cable Extension",
+      "muscle": "Triceps",
+      "equipment": "Cable and rope",
+      "cue": "Face away from the cable with your upper arms raised. Straighten your elbows and control the return.",
+      "alternatives": [
+        "rope-pushdown"
+      ],
+      "image": "/workout-images/cable-overhead-tricep-extension-peak.webp",
+      "preview": [
+        "/workout-images/cable-overhead-tricep-extension-start.webp",
+        "/workout-images/cable-overhead-tricep-extension-peak.webp"
+      ]
+    },
+    "cable-crunch": {
+      "name": "Cable Crunch",
+      "muscle": "Abs",
+      "equipment": "Cable and rope",
+      "cue": "Kneel beneath the high cable and curl your ribs toward your hips while keeping your hips steady.",
+      "alternatives": [
+        "reverse-crunch",
+        "hanging-knee-raise"
+      ],
+      "image": "/workout-images/cable-crunch-peak.webp",
+      "preview": [
+        "/workout-images/cable-crunch-start.webp",
+        "/workout-images/cable-crunch-peak.webp"
+      ]
+    },
+    "bench-press": {
+      "name": "Barbell Bench Press",
+      "muscle": "Chest",
+      "equipment": "Barbell and flat bench",
+      "cue": "Plant your feet and lower the bar toward your chest with control. Press back up without lifting your hips.",
+      "alternatives": [
+        "dumbbell-press"
+      ],
+      "image": "/workout-images/bench-press-peak.webp",
+      "preview": [
+        "/workout-images/bench-press-start.webp",
+        "/workout-images/bench-press-peak.webp"
+      ]
+    },
+    "incline-dumbbell": {
+      "name": "Incline Dumbbell Press",
+      "muscle": "Upper chest",
+      "equipment": "Dumbbells and incline bench",
+      "cue": "Set a modest incline, lower the dumbbells beside your upper chest, and press them back up.",
+      "alternatives": [
+        "incline-barbell"
+      ],
+      "image": "/workout-images/incline-db-press-peak.webp",
+      "preview": [
+        "/workout-images/incline-db-press-start.webp",
+        "/workout-images/incline-db-press-peak.webp"
+      ]
+    },
+    "cable-fly": {
+      "name": "Cable Chest Fly",
+      "muscle": "Chest",
+      "equipment": "Dual cable station",
+      "cue": "Keep a small bend in your elbows and bring the handles together in a wide arc. Reverse smoothly.",
+      "alternatives": [
+        "pec-deck"
+      ],
+      "image": "/workout-images/cable-fly-peak.webp",
+      "preview": [
+        "/workout-images/cable-fly-start.webp",
+        "/workout-images/cable-fly-peak.webp"
+      ]
+    },
+    "ez-curl": {
+      "name": "EZ Bar Curl",
+      "muscle": "Biceps",
+      "equipment": "EZ bar",
+      "cue": "Keep your upper arms still, curl the bar up, then lower it without swinging.",
+      "alternatives": [
+        "preacher-curl",
+        "incline-curl"
+      ],
+      "image": "/workout-images/ez-bar-curl-peak.webp",
+      "preview": [
+        "/workout-images/ez-bar-curl-start.webp",
+        "/workout-images/ez-bar-curl-peak.webp"
+      ]
+    },
+    "incline-curl": {
+      "name": "Incline Dumbbell Curl",
+      "muscle": "Biceps",
+      "equipment": "Dumbbells and incline bench",
+      "cue": "Let your arms hang beside the bench and curl without moving your shoulders forward.",
+      "alternatives": [
+        "ez-curl",
+        "preacher-curl"
+      ],
+      "image": "/workout-images/incline-db-curl-peak.webp",
+      "preview": [
+        "/workout-images/incline-db-curl-start.webp",
+        "/workout-images/incline-db-curl-peak.webp"
+      ]
+    },
+    "squat": {
+      "name": "Barbell Squat",
+      "muscle": "Quads and glutes",
+      "equipment": "Barbell and squat rack",
+      "cue": "Brace before descending. Keep your feet planted and knees moving in the direction of your toes as you stand.",
+      "alternatives": [
+        "leg-press",
+        "split-squat"
+      ],
+      "image": "/workout-images/squat-peak.webp",
+      "preview": [
+        "/workout-images/squat-start.webp",
+        "/workout-images/squat-peak.webp"
+      ]
+    },
+    "rdl": {
+      "name": "Romanian Deadlift",
+      "muscle": "Hamstrings and glutes",
+      "equipment": "Barbell",
+      "cue": "Push your hips back with soft knees and keep the bar close to your legs. Stand by driving your hips forward.",
+      "alternatives": [
+        "leg-curl"
+      ],
+      "image": "/workout-images/romanian-deadlift-peak.webp",
+      "preview": [
+        "/workout-images/romanian-deadlift-start.webp",
+        "/workout-images/romanian-deadlift-peak.webp"
+      ]
+    },
+    "leg-extension": {
+      "name": "Leg Extension",
+      "muscle": "Quads",
+      "equipment": "Leg extension machine",
+      "cue": "Align your knees with the machine pivot, straighten your legs, and lower the pad under control.",
+      "alternatives": [
+        "leg-press"
+      ],
+      "image": "/workout-images/leg-extension-peak.webp",
+      "preview": [
+        "/workout-images/leg-extension-start.webp",
+        "/workout-images/leg-extension-peak.webp"
+      ]
+    },
+    "leg-curl": {
+      "name": "Seated Leg Curl",
+      "muscle": "Hamstrings",
+      "equipment": "Seated leg curl machine",
+      "cue": "Secure your thighs in the pad and curl your heels down. Return without letting your hips lift.",
+      "alternatives": [
+        "rdl"
+      ],
+      "image": "/workout-images/seated-leg-curl-peak.webp",
+      "preview": [
+        "/workout-images/seated-leg-curl-start.webp",
+        "/workout-images/seated-leg-curl-peak.webp"
+      ]
+    },
+    "dumbbell-shoulder": {
+      "name": "Dumbbell Shoulder Press",
+      "muscle": "Shoulders",
+      "equipment": "Dumbbells and bench",
+      "cue": "Press from shoulder height with your ribs and torso steady. Lower both dumbbells under control.",
+      "alternatives": [
+        "machine-shoulder"
+      ],
+      "image": "/workout-images/dumbbell-shoulder-press-peak.webp",
+      "preview": [
+        "/workout-images/dumbbell-shoulder-press-start.webp",
+        "/workout-images/dumbbell-shoulder-press-peak.webp"
+      ]
+    },
+    "dumbbell-lateral": {
+      "name": "Dumbbell Lateral Raise",
+      "muscle": "Side delts",
+      "equipment": "Dumbbells",
+      "cue": "Raise your arms out to the sides with soft elbows. Keep the movement smooth as you lower.",
+      "alternatives": [
+        "cable-lateral"
+      ],
+      "image": "/workout-images/lateral-raise-peak.webp",
+      "preview": [
+        "/workout-images/lateral-raise-start.webp",
+        "/workout-images/lateral-raise-peak.webp"
+      ]
+    },
+    "hanging-knee-raise": {
+      "name": "Hanging Knee Raises",
+      "muscle": "Abs",
+      "equipment": "Pull-up bar",
+      "cue": "Hang steadily and curl your knees up toward your torso. Lower them without swinging.",
+      "alternatives": [
+        "reverse-crunch",
+        "cable-crunch"
+      ],
+      "image": "/workout-images/hanging-knee-raise-peak.webp",
+      "preview": [
+        "/workout-images/hanging-knee-raise-start.webp",
+        "/workout-images/hanging-knee-raise-peak.webp"
+      ]
+    },
+    "close-grip-pulldown": {
+      "name": "Close Grip Lat Pulldown",
+      "muscle": "Lats",
+      "equipment": "Lat pulldown machine and close-grip handle",
+      "cue": "Use the close-grip handle and drive your elbows down beside your ribs. Control the reach upward.",
+      "alternatives": [
+        "lat-pulldown"
+      ],
+      "image": "/workout-images/close-grip-lat-pulldown-peak.webp",
+      "preview": [
+        "/workout-images/close-grip-lat-pulldown-start.webp",
+        "/workout-images/close-grip-lat-pulldown-peak.webp"
+      ]
+    },
+    "supported-row": {
+      "name": "Chest Supported Row",
+      "muscle": "Mid-back",
+      "equipment": "Chest-supported row machine",
+      "cue": "Keep your chest on the pad while you pull your elbows back. Reach forward slowly between reps.",
+      "alternatives": [
+        "cable-row"
+      ],
+      "image": "/workout-images/chest-supported-machine-row-peak.webp",
+      "preview": [
+        "/workout-images/chest-supported-machine-row-start.webp",
+        "/workout-images/chest-supported-machine-row-peak.webp"
+      ]
+    },
+    "straight-arm-pulldown": {
+      "name": "Straight Arm Pulldown",
+      "muscle": "Lats",
+      "equipment": "High cable and straight bar",
+      "cue": "Keep a slight elbow bend and sweep the bar toward your thighs with your torso steady.",
+      "alternatives": [
+        "lat-pulldown",
+        "close-grip-pulldown"
+      ],
+      "image": "/workout-images/straight-arm-pulldown-peak.webp",
+      "preview": [
+        "/workout-images/straight-arm-pulldown-start.webp",
+        "/workout-images/straight-arm-pulldown-peak.webp"
+      ]
+    },
+    "close-grip-press": {
+      "name": "Close Grip Bench Press",
+      "muscle": "Triceps",
+      "equipment": "Barbell and flat bench",
+      "cue": "Take a grip near shoulder width. Lower the bar with your elbows close to your torso, then press up.",
+      "alternatives": [
+        "rope-pushdown"
+      ],
+      "image": "/workout-images/close-grip-bench-press-peak.webp",
+      "preview": [
+        "/workout-images/close-grip-bench-press-start.webp",
+        "/workout-images/close-grip-bench-press-peak.webp"
+      ]
+    },
+    "rope-overhead-extension": {
+      "name": "Rope Overhead Triceps Extension",
+      "muscle": "Triceps",
+      "equipment": "Cable and rope",
+      "cue": "Hold the rope behind your head with your upper arms steady. Extend your elbows, then return slowly.",
+      "alternatives": [
+        "rope-pushdown"
+      ],
+      "image": "/workout-images/cable-overhead-tricep-extension-peak.webp",
+      "preview": [
+        "/workout-images/cable-overhead-tricep-extension-start.webp",
+        "/workout-images/cable-overhead-tricep-extension-peak.webp"
+      ]
+    },
+    "reverse-crunch": {
+      "name": "Reverse Crunches",
+      "muscle": "Abs",
+      "equipment": "Mat",
+      "cue": "With your knees bent, curl your pelvis toward your ribs. Lower slowly and avoid swinging your legs.",
+      "alternatives": [
+        "cable-crunch",
+        "hanging-knee-raise"
+      ],
+      "image": "/workout-images/reverse-crunches-peak.webp",
+      "preview": [
+        "/workout-images/reverse-crunches-start.webp",
+        "/workout-images/reverse-crunches-peak.webp"
+      ]
+    },
+    "incline-barbell": {
+      "name": "Incline Barbell Bench Press",
+      "muscle": "Upper chest",
+      "equipment": "Barbell and incline bench",
+      "cue": "Set a modest incline, lower the bar toward your upper chest, and press it up with a steady torso.",
+      "alternatives": [
+        "incline-dumbbell"
+      ],
+      "image": "/workout-images/incline-bench-press-peak.webp",
+      "preview": [
+        "/workout-images/incline-bench-press-start.webp",
+        "/workout-images/incline-bench-press-peak.webp"
+      ]
+    },
+    "dumbbell-press": {
+      "name": "Flat Dumbbell Press",
+      "muscle": "Chest",
+      "equipment": "Dumbbells and flat bench",
+      "cue": "Plant your feet, lower the dumbbells to the sides of your chest, then press them above your shoulders.",
+      "alternatives": [
+        "bench-press"
+      ],
+      "image": "/workout-images/db-bench-press-peak.webp",
+      "preview": [
+        "/workout-images/db-bench-press-start.webp",
+        "/workout-images/db-bench-press-peak.webp"
+      ]
+    },
+    "pec-deck": {
+      "name": "Pec Deck Fly",
+      "muscle": "Chest",
+      "equipment": "Pec deck machine",
+      "cue": "Set the seat so your arms are near chest height. Bring the handles together in an arc and return slowly.",
+      "alternatives": [
+        "cable-fly"
+      ],
+      "image": "/workout-images/pec-deck-peak.webp",
+      "preview": [
+        "/workout-images/pec-deck-start.webp",
+        "/workout-images/pec-deck-peak.webp"
+      ]
+    },
+    "preacher-curl": {
+      "name": "Preacher Curl",
+      "muscle": "Biceps",
+      "equipment": "EZ bar and preacher bench",
+      "cue": "Keep your upper arms supported on the pad. Curl the bar up and lower it smoothly.",
+      "alternatives": [
+        "ez-curl",
+        "incline-curl"
+      ],
+      "image": "/workout-images/preacher-curl-peak.webp",
+      "preview": [
+        "/workout-images/preacher-curl-start.webp",
+        "/workout-images/preacher-curl-peak.webp"
+      ]
+    },
+    "hammer-curl": {
+      "name": "Hammer Curl",
+      "muscle": "Biceps and forearms",
+      "equipment": "Dumbbells",
+      "cue": "Keep your palms facing each other and elbows close to your sides. Curl and lower the dumbbells without swinging.",
+      "alternatives": [
+        "ez-curl"
+      ],
+      "image": "/workout-images/hammer-curl-peak.webp",
+      "preview": [
+        "/workout-images/hammer-curl-start.webp",
+        "/workout-images/hammer-curl-peak.webp"
+      ]
+    },
+    "leg-press": {
+      "name": "Leg Press",
+      "muscle": "Quads and glutes",
+      "equipment": "Leg press machine",
+      "cue": "Place your feet flat on the platform. Lower while keeping your hips on the pad, then press through your whole foot.",
+      "alternatives": [
+        "squat",
+        "leg-extension"
+      ],
+      "image": "/workout-images/leg-press-peak.webp",
+      "preview": [
+        "/workout-images/leg-press-start.webp",
+        "/workout-images/leg-press-peak.webp"
+      ]
+    },
+    "split-squat": {
+      "name": "Bulgarian Split Squat",
+      "muscle": "Quads and glutes",
+      "equipment": "Dumbbells and bench",
+      "cue": "Place your rear foot on the bench. Lower on the front leg, press back up, then repeat on the other side.",
+      "alternatives": [
+        "leg-press"
+      ],
+      "image": "/workout-images/bulgarian-split-squat-peak.webp",
+      "preview": [
+        "/workout-images/bulgarian-split-squat-start.webp",
+        "/workout-images/bulgarian-split-squat-peak.webp"
+      ]
+    },
+    "calf-raise": {
+      "name": "Standing Calf Raise",
+      "muscle": "Calves",
+      "equipment": "Standing calf raise machine",
+      "cue": "Raise your heels smoothly, pause at the top, and lower them through a comfortable range.",
+      "alternatives": [
+        "seated-calf"
+      ],
+      "image": "/workout-images/standing-calf-raise-peak.webp",
+      "preview": [
+        "/workout-images/standing-calf-raise-start.webp",
+        "/workout-images/standing-calf-raise-peak.webp"
+      ]
+    },
+    "seated-calf": {
+      "name": "Seated Calf Raise",
+      "muscle": "Calves",
+      "equipment": "Seated calf raise machine",
+      "cue": "Raise your heels against the pad, pause briefly, and lower your heels with control.",
+      "alternatives": [
+        "calf-raise"
+      ],
+      "image": "/workout-images/seated-calf-raise-peak.webp",
+      "preview": [
+        "/workout-images/seated-calf-raise-start.webp",
+        "/workout-images/seated-calf-raise-peak.webp"
+      ]
+    },
+    "machine-shoulder": {
+      "name": "Machine Shoulder Press",
+      "muscle": "Shoulders",
+      "equipment": "Shoulder press machine",
+      "cue": "Adjust the seat so the handles start near your shoulders. Press upward and lower under control.",
+      "alternatives": [
+        "dumbbell-shoulder"
+      ],
+      "image": "/workout-images/machine-shoulder-press-peak.webp",
+      "preview": [
+        "/workout-images/machine-shoulder-press-start.webp",
+        "/workout-images/machine-shoulder-press-peak.webp"
+      ]
+    },
+    "cable-lateral": {
+      "name": "Cable Lateral Raise",
+      "muscle": "Side delts",
+      "equipment": "Low cable and single handle",
+      "cue": "Stand side-on to the cable and lift your arm out to the side. Lower slowly while keeping your torso still.",
+      "alternatives": [
+        "dumbbell-lateral"
+      ],
+      "image": "/workout-images/cable-lateral-raise-peak.webp",
+      "preview": [
+        "/workout-images/cable-lateral-raise-start.webp",
+        "/workout-images/cable-lateral-raise-peak.webp"
+      ]
+    },
+    "face-pull": {
+      "name": "Face Pull",
+      "muscle": "Rear delts and upper back",
+      "equipment": "Cable and rope",
+      "cue": "Set the pulley near face height. Pull the rope toward your face with your elbows out, then return slowly.",
+      "alternatives": [],
+      "image": "/workout-images/face-pull-peak.webp",
+      "preview": [
+        "/workout-images/face-pull-start.webp",
+        "/workout-images/face-pull-peak.webp"
+      ]
+    },
+    "plank": {
+      "name": "Plank",
+      "muscle": "Core",
+      "equipment": "Mat",
+      "cue": "Support yourself on your forearms and toes. Keep your ribs and hips aligned and breathe steadily.",
+      "alternatives": [],
+      "image": "/workout-images/plank-main.webp",
+      "preview": [
+        "/workout-images/plank-main.webp"
+      ]
+    },
+    "walking": {
+      "name": "Treadmill Walking",
+      "muscle": "Cardio",
+      "equipment": "Treadmill",
+      "cue": "Walk at a comfortable, controlled pace. Pick a speed and incline you can maintain for the planned time.",
+      "alternatives": [
+        "cycling"
+      ],
+      "image": "/workout-images/incline-treadmill-walk-main.webp",
+      "preview": [
+        "/workout-images/incline-treadmill-walk-main.webp"
+      ]
+    },
+    "cycling": {
+      "name": "Cycling",
+      "muscle": "Cardio",
+      "equipment": "Stationary bike",
+      "cue": "Set a comfortable seat height and pedal at a steady pace for the planned time.",
+      "alternatives": [
+        "walking"
+      ],
+      "image": "/workout-images/stationary-bike-main.webp",
+      "preview": [
+        "/workout-images/stationary-bike-main.webp"
+      ]
+    },
+    "mobility": {
+      "name": "Stretching and Mobility",
+      "muscle": "Hips and thoracic spine",
+      "equipment": "Mat",
+      "cue": "Step into a supported lunge and rotate your upper body gently. Alternate sides and use the time for other comfortable mobility stretches.",
+      "alternatives": [],
+      "image": "/workout-images/worlds-greatest-stretch-peak.webp",
+      "preview": [
+        "/workout-images/worlds-greatest-stretch-start.webp",
+        "/workout-images/worlds-greatest-stretch-peak.webp"
+      ]
+    }
+  }
+}
