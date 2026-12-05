@@ -13,10 +13,12 @@ const savingsRoutes = require("./routes/savingsRoutes");
 const lendingRoutes = require("./routes/lendingRoutes");
 const googleRoutes = require("./routes/googleRoutes");
 const habitRoutes = require("./routes/habitRoutes");
+const dietRoutes = require("./routes/dietRoutes");
 
 const app = express();
 
 app.use(cors());
+app.use("/api/diet", dietRoutes);
 app.use(bodyParser.json());
 
 mongoose
