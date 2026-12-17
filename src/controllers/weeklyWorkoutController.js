@@ -144,13 +144,16 @@ exports.saveDay = async (req, res) => {
 };
 
 exports.getRecords = async (req, res) => {
+  const exercises = [
+    { $match: { userId: req.userId, $or: [{ weeklyPlan: { $exists: false } }, { "weeklyPlan.completed": true }] } },
+    { $unwind: "$exercises" },
+  ];
   try {
-    const records = await Workout.aggregate([
-      { $match: { userId: req.userId, $or: [{ weeklyPlan: { $exists: false } }, { "weeklyPlan.completed": true }] } },
-      { $unwind: "$exercises" },
+    const strength = Workout.aggregate([
+      ...exercises,
       { $match: { "exercises.type": "strength" } },
       { $unwind: "$exercises.sets" },
-      { $sort: { "exercises.sets.weightKg": -1, "exercises.sets.reps": -1, date: -1 } },
+      { $sort: { "exercises.sets.weightKg": -1, "exercises.sets.reps": -1, date: 1 } },
       { $group: {
         _id: { $toLower: { $trim: { input: "$exercises.name" } } },
         name: { $first: "$exercises.name" },
@@ -160,7 +163,24 @@ exports.getRecords = async (req, res) => {
       { $sort: { name: 1 } },
       { $project: { _id: 0, name: 1, date: 1, set: 1 } },
     ]).allowDiskUse(true);
-    return res.json(records);
+    // Older clients expect strength records only.
+    if (req.query.timed !== "1") return res.json(await strength);
+
+    const timed = Workout.aggregate([
+      ...exercises,
+      { $match: { "exercises.type": "timed" } },
+      { $set: { seconds: { $ifNull: [{ $max: "$exercises.timedSetsSeconds" }, { $multiply: ["$exercises.minutes", 60] }] } } },
+      { $sort: { seconds: -1, date: 1 } },
+      { $group: {
+        _id: { $toLower: { $trim: { input: "$exercises.name" } } },
+        name: { $first: "$exercises.name" },
+        date: { $first: "$date" },
+        seconds: { $first: "$seconds" },
+      } },
+      { $sort: { name: 1 } },
+      { $project: { _id: 0, name: 1, date: 1, seconds: 1 } },
+    ]).allowDiskUse(true);
+    return res.json((await Promise.all([strength, timed])).flat());
   } catch {
     return res.status(500).json({ error: "Could not load personal records." });
   }
